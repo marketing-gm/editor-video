@@ -8,8 +8,10 @@ import subprocess
 import unicodedata
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
+import cta
 from comum import RAIZ, ler, livre, sondar
 
 BRANCO = (255, 255, 255, 255)
@@ -156,12 +158,8 @@ class Montagem:
         self.zooms.sort(key=lambda x: x["ini"])
         self.cta = None
         if p.get("cta"):
-            arq = RAIZ / "perfis" / f"{p['cta']}.json"
-            if arq.exists():
-                self.cta = ler(arq)
-                self.cta_em = p.get("cta_em", dur - 1.7)
-            else:
-                AVISOS.append(f"Perfil de CTA não cadastrado: {p['cta']}")
+            self.cta = cta.criar(p["cta"], self.W, self.H, str(self.pasta))
+            self.cta_em = p.get("cta_em", max(0, dur - self.cta.dur))
 
     # ---------- desenho de um quadro ----------
     def camera(self, quadro, t):
@@ -295,41 +293,6 @@ class Montagem:
             ImageDraw.Draw(tela).rectangle(((self.W - w) / 2 - 12, y + f.size * 0.45, (self.W - w) / 2 - 12 + (w + 24) * k, y + f.size * 1.15), fill=(255, 212, 0, 255))
             escrever(tela, (self.W / 2, y), a["chave"], f, (24, 24, 24, 255), 0, "ma")
 
-    def seguir(self, tela, t):
-        """Cartão com foto, @ e botão. Surge e é clicado em 0,5 s; base a 75% da altura."""
-        dt = t - self.cta_em
-        k = suave(dt / 0.25)
-        w, h = int(self.M * 0.82), int(self.M * 0.17)
-        x, y = (self.W - w) // 2, int(self.H * 0.75 - h + (1 - k) * h * 0.4)
-        c = Image.new("RGBA", tela.size, (0, 0, 0, 0))
-        d = ImageDraw.Draw(c)
-        d.rounded_rectangle((x, y, x + w, y + h), h // 2, fill=(255, 255, 255, 245))
-        lado = int(h * 0.76)
-        m = (h - lado) // 2
-        mascara = Image.new("L", (lado, lado), 0)
-        ImageDraw.Draw(mascara).ellipse((0, 0, lado - 1, lado - 1), fill=255)
-        foto = ImageOps.fit(Image.open(RAIZ / "perfis" / self.cta["foto"]).convert("RGBA"), (lado, lado))
-        c.paste(foto, (x + m, y + m), mascara)
-        tx, tinta = x + m * 2 + lado, (20, 20, 20, 255)
-        bw, bh = int(w * 0.29), int(h * 0.5)
-        bx, by = x + w - bw - m * 2, y + (h - bh) // 2
-        cabe = bx - tx - m
-        for texto, est, tam, cy, cor in ((self.cta.get("nome", ""), "b", h * 0.24, 0.34, tinta),
-                                          (self.cta["arroba"], "i", h * 0.19, 0.68, (90, 90, 90, 255))):
-            f = fonte(est, tam)
-            if f.getlength(texto) > cabe:
-                f = fonte(est, tam * cabe / f.getlength(texto))
-            d.text((tx, y + h * cy), texto, font=f, fill=cor, anchor="lm")
-        clicado = dt >= 0.5
-        d.rounded_rectangle((bx, by, bx + bw, by + bh), bh // 4, fill=(219, 219, 219, 255) if clicado else (0, 149, 246, 255))
-        d.text((bx + bw / 2, by + bh / 2), "Seguindo" if clicado else "Seguir", font=fonte("b", bh * 0.42), anchor="mm", fill=tinta if clicado else BRANCO)
-        if 0.3 <= dt < 0.75:
-            r = int(bh * (0.3 if dt < 0.5 else 0.3 + (dt - 0.5) * 2))
-            cx, cy = bx + bw * 0.6, by + bh * 0.7
-            d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(40, 40, 40, 190), width=max(3, r // 6))
-        c.putalpha(c.getchannel("A").point(lambda v: int(v * k)))
-        tela.alpha_composite(c)
-
     def quadro(self, bruto, t):
         tela = self.cor(self.camera(bruto, t).convert("RGB")).convert("RGBA")
         lado = self.p.get("escurecer_lado", 0)
@@ -357,7 +320,9 @@ class Montagem:
                 if g["ini"] <= t < g["fim"]:
                     self.legenda(tela, g)
         else:
-            self.seguir(tela, t)
+            bgr = np.asarray(tela.convert("RGB"))[..., ::-1].astype(np.float32)
+            bgr = self.cta.aplicar(bgr, t - self.cta_em)
+            return Image.fromarray(np.clip(bgr, 0, 255).astype(np.uint8)[..., ::-1].copy())
         return tela.convert("RGB")
 
 

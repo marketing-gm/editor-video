@@ -1,6 +1,6 @@
 ---
 name: editor-video
-description: "Editor de vídeo do Grupo Mota para perfil pessoal de empreendedores: do bruto ao arquivo pronto para postar (cortes com aprovação, fala em 1.1x, dez estilos de texto, imagens de apoio, música e botão Seguir no fim). Use em /editor-video, quando pedirem para editar um vídeo, Reels ou YouTube do próprio perfil, instalar ou configurar o editor, ou montar um fluxo de edição próprio."
+description: "Editor de vídeo do Grupo Mota para perfil pessoal de empreendedores: do bruto ao arquivo pronto para postar (cortes com aprovação, fala em 1.1x, dez estilos de texto, imagens de apoio, música e CTA no fim: seguir no orgânico, objetivo do anunciante no tráfego pago). Use em /editor-video, quando pedirem para editar um vídeo, Reels ou YouTube do próprio perfil, instalar ou configurar o editor, ou montar um fluxo de edição próprio."
 ---
 
 # Editor de vídeo do Grupo Mota
@@ -39,6 +39,13 @@ Tudo roda no computador da pessoa. Não envie o vídeo para a nuvem.
 4. Crie `projetos/<nome>/`. Se já existir, veja o que está pronto e continue dali.
 5. Escolha o estilo em `guias/estilos.md`. Se a pessoa não disse qual, transcreva primeiro, escolha pelo conteúdo e diga em uma linha o porquê. Não caia sempre no mesmo.
 
+6. **Pergunte antes de editar**, tudo na mesma mensagem, só o que o pedido ainda não respondeu:
+   - "Este vídeo é para conteúdo orgânico ou para tráfego pago?"
+   - Se for tráfego pago: "O que a pessoa deve fazer depois de ver o anúncio (chamar no WhatsApp, se inscrever, agendar, comprar) e qual botão o anúncio vai ter?"
+   - "Como você quer o fundo atrás da pessoa: normal, desfoque leve ou fundo todo desfocado?"
+
+   Espere a resposta. Nunca desfoque sem a pessoa pedir e nunca suponha que é orgânico. Enquanto espera, pode transcrever e montar a lista de cortes.
+
 Os comandos abaixo rodam dentro de `projetos/<nome>/`, com o Python do ambiente e os scripts de `<skill>/scripts/`.
 
 ## 1. Transcrever
@@ -54,6 +61,9 @@ Os comandos abaixo rodam dentro de `projetos/<nome>/`, com o Python do ambiente 
 4. Mostre a lista (tempo, trecho, motivo e duração final já em 1.1x) **junto com o plano visual** e **espere a aprovação antes de cortar**. A pessoa aprova tudo de uma vez.
 5. `cortar.py aplicar BRUTO cortes.json base.mp4 palavras-base.json` (`--vertical` para sair em 9:16).
 6. **Velocidade 1.1x em todo vídeo.** O `aplicar` acelera imagem e fala juntas, sem mudar o tom da voz. Não acelere de novo e nunca acelere a música. `--vel 1` só se a pessoa pedir.
+7. **Fundo**, conforme a resposta. Normal: não faça nada. Leve ou todo desfocado:
+   - `fundo.py base.mp4 base-fundo.mp4 --nivel leve --quadros 2,8,15` (ou `--nivel forte`). Olhe os quadros: cabelo, mãos e o que a pessoa segura precisam ficar nítidos.
+   - Rode sem `--quadros` e use `"video": "base-fundo.mp4"` no plano. É lento, perto de 10 s por segundo de vídeo: em vídeo longo, use `--parte 1/4` a `4/4` e depois `--juntar 4`.
 
 ## 3. Plano visual
 Escreva o `plano.json` (formato em `guias/plano.md`). Tempos são sempre do vídeo cortado e acelerado.
@@ -73,16 +83,41 @@ Escreva o `plano.json` (formato em `guias/plano.md`). Tempos são sempre do víd
 - `silencio`: um só, no dado ou na frase mais forte. `virada`: onde começa a lição.
 - O vídeo termina na última palavra, sem vinheta.
 
-## 4. Botão Seguir no fim
-Todo vídeo termina com o perfil de quem aparece e o toque no botão Seguir: `"cta": "<apelido>"`, um arquivo de `<skill>/perfis/`.
+## 4. CTA no fim
+O destino do vídeo decide o CTA. Um vídeo tem só um.
+
+### Orgânico: seguir
+O vídeo termina com o perfil de quem aparece e o toque no botão Seguir: `"cta": "<apelido>"`, um arquivo de `<skill>/perfis/`.
 - Saiba quem é pelo pedido, pelo nome do arquivo ou pela fala. Se não estiver claro, ou se houver mais de uma pessoa cadastrada no vídeo, pergunte. Não decida pela aparência.
 - O modelo fica como está: centro-baixo, base a 75% da altura, vídeo em movimento atrás, clique em meio segundo, 1,7 s no total. Sem tela final separada nem fundo muito desfocado: fica com cara de anúncio.
 - A legenda some nesse trecho. Se a última frase precisar ser lida, ou se o cartão cobrir um rosto, deixe mais imagem no fim do corte ou ajuste `cta_em`.
 - Pessoa sem cadastro: peça a foto e o @ (`INSTALAR.md`, passo 5). Sem isso, entregue sem o botão e avise.
 
+### Tráfego pago: o objetivo do anunciante
+Nunca peça para seguir. O CTA leva para a ação que o anunciante disse:
+
+```json
+"cta": { "tipo": "anuncio", "titulo": "Quer um plano de\nestudo só seu?", "apoio": "Fale hoje com a nossa equipe", "acao": "Toque em Saiba mais" }
+```
+
+| Objetivo | `titulo` (exemplo de caminho) | `acao` |
+|---|---|---|
+| Conversa no WhatsApp | A dúvida ou o desejo que a conversa resolve | Toque em Enviar mensagem |
+| Cadastro ou inscrição | O que a pessoa garante ao se inscrever | Toque em Cadastre-se |
+| Visita ou reunião | O que ela vai conhecer ou decidir | Toque em Agendar |
+| Venda | O resultado do produto, com a oferta real | Toque em Comprar agora |
+| Site ou página | O que ela encontra lá | Toque em Saiba mais |
+
+- `titulo`: 1 ou 2 linhas curtas, ligadas ao assunto do vídeo. Um pedido só. `apoio` é opcional e responde à principal dúvida.
+- `acao` repete o nome do botão que o anúncio terá na plataforma. Se a pessoa não souber, use "Toque em Saiba mais" e avise que o botão precisa ser o mesmo.
+- Só prometa preço, prazo, vaga ou garantia que o anunciante informou. Mostre o texto junto com a lista de cortes, para aprovar tudo de uma vez.
+- `cor` da faixa e `logo` (PNG) são da marca, se a pessoa enviar.
+- Dura 3 s, com o vídeo em movimento atrás e tudo acima dos 35% de baixo da tela, que a interface do anúncio cobre. Escolha um final em que o texto não cubra o rosto, ou deixe mais imagem no fim do corte.
+- A faixa não é um botão e não recebe clique: a Meta não aceita anúncio que mostra função que não existe. Não desenhe botão falso, cursor nem tela de WhatsApp.
+
 ## 5. Conferir antes de renderizar
 1. `montar.py plano.json --tempos`: resolva todos os avisos.
-2. `montar.py plano.json --quadros 2,7,12,...` em 6 a 10 tempos: um por tipo de bloco, cada arte, cada apoio, o zoom e o botão. **Olhe os quadros** (pasta `quadros/`): texto longe do rosto, legível, escrito certo, dentro da tela.
+2. `montar.py plano.json --quadros 2,7,12,...` em 6 a 10 tempos: um por tipo de bloco, cada arte, cada apoio, o zoom e o CTA. **Olhe os quadros** (pasta `quadros/`): texto longe do rosto, legível, escrito certo, dentro da tela.
 3. Corrija e repita só os quadros afetados.
 
 ## 6. Renderizar e entregar

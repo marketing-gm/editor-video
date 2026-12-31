@@ -24,7 +24,8 @@ Coloque o vídeo em `brutos/` e escreva:
 - **Você aprova antes:** lista de cortes e plano visual juntos, numa mensagem só.
 - **Fala em 1.1x** em todo vídeo, sem mudar o tom da voz.
 - **Dez estilos**, escolhidos pelo conteúdo: pilha, colagem, perfil, empresa, perguntas, dois quadros, faixa, uma ideia, história de vida e livros.
-- **Botão Seguir** com a sua foto e o seu @ no fim do próprio vídeo, sem tela de anúncio.
+- **Final certo para cada vídeo:** no orgânico, o botão Seguir com a sua foto e o seu @; no tráfego pago, uma chamada com o objetivo que você disser (WhatsApp, inscrição, visita, venda).
+- **Fundo do seu jeito:** normal, desfoque leve ou todo desfocado. Ele sempre pergunta antes.
 - **Conferência quadro a quadro** antes de renderizar.
 - **Nada é sobrescrito** e o bruto nunca é tocado.
 - **Aprende com você:** os ajustes ficam anotados para o próximo vídeo.

@@ -25,7 +25,7 @@ Peça para a pessoa enviar o `editor-video.zip` em **Personalizar > Skills > + >
 git clone https://github.com/marketing-gm/editor-video ~/.claude/skills/editor-video
 ```
 
-Se já existir e for este repositório: `git -C ~/.claude/skills/editor-video pull`.
+Se já existir e for este repositório: `git -C ~/.claude/skills/editor-video pull`. Depois de atualizar, repita o `pip install` do passo 3 e o `instalar.py` do passo 4, que baixam só o que for novo.
 
 ## 2. Conferir o computador
 Veja sistema, memória, espaço livre (pelo menos 10 GB), e se há `git`, Python 3.10+ e FFmpeg:
@@ -59,14 +59,14 @@ python3 -m venv ~/.claude/skills/editor-video/.venv
 
 No Windows, o Python do ambiente é `.venv\Scripts\python.exe` e o pip é `.venv\Scripts\pip.exe`.
 
-## 4. Criar as pastas e baixar as fontes
+## 4. Criar as pastas e baixar as fontes e o modelo do fundo
 Pergunte onde a pessoa quer a pasta de trabalho. Sugira `~/EdicaoDeVideo` (no Mac, `~/Movies/EdicaoDeVideo`).
 
 ```bash
 ~/.claude/skills/editor-video/.venv/bin/python ~/.claude/skills/editor-video/scripts/instalar.py --pasta "PASTA_ESCOLHIDA"
 ```
 
-Todos os itens devem aparecer como `OK`. Depois grave `<skill>/perfis/config.json`:
+Todos os itens devem aparecer como `OK`. O modelo que separa a pessoa do fundo é o [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) (GPL-3.0), baixado direto do autor. Depois grave `<skill>/perfis/config.json`:
 
 ```json
 { "pasta": "PASTA_ESCOLHIDA", "nome": "Nome da pessoa", "modelo_transcricao": "medium" }

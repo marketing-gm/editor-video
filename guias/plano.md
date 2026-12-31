@@ -45,4 +45,5 @@ Fica em `projetos/<nome>/`. Caminhos de arquivo partem dessa pasta.
 | `zoom` | objeto ou lista; `z`, `suave: true` para aproximar aos poucos |
 | `quadro` | `faixa` (horizontal no meio de tela preta) ou `dois` (com `centros`, ex. `[0.25, 0.75]`) |
 | `centro_x` | 0 a 1: onde recortar quando o formato muda |
-| `cta`, `cta_em` | apelido em `<skill>/perfis/`; hora de entrada (padrão: 1,7 s antes do fim) |
+| `cta` | Orgânico: apelido em `<skill>/perfis/`. Tráfego pago: objeto com `tipo: "anuncio"`, `titulo` (`\n` quebra linha) e `acao`; opcionais `apoio`, `cor` (ex. `"#FFD400"`), `logo` (PNG), `dur` (3 s), `base` (0,655 da altura no vertical), `seta: false` |
+| `cta_em` | hora de entrada em segundos. Padrão: 1,7 s antes do fim no orgânico, 3 s no anúncio |
