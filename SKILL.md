@@ -1,103 +1,101 @@
 ---
-name: fluxo-de-edicao
-description: "Guia a pessoa a montar o próprio fluxo de edição de vídeo com o Claude Code (YouTube, reels, vídeo narrado ou outro formato): entrevista sobre o tipo de vídeo, o programa de revisão (ou nenhum), a transcrição, motion, câmera, som e legendas; analisa as referências dela para criar o estilo; e escreve as skills de cada etapa, a skill mestra, as regras comuns e o caderno de aprendizados, a partir de um fluxo de 9 etapas já testado em vídeos reais. Use em /fluxo-de-edicao, ou quando a pessoa pedir para montar, adaptar ou continuar o fluxo de edição dela."
+name: editor-video
+description: "Editor de vídeo do Grupo Mota para perfil pessoal de empreendedores: do bruto ao arquivo pronto para postar (cortes com aprovação, fala em 1.1x, dez estilos de texto, imagens de apoio, música e botão Seguir no fim). Use em /editor-video, quando pedirem para editar um vídeo, Reels ou YouTube do próprio perfil, instalar ou configurar o editor, ou montar um fluxo de edição próprio."
 ---
 
-# fluxo-de-edicao
+# Editor de vídeo do Grupo Mota
 
-Você vai ajudar a pessoa a construir o **fluxo de edição dela**: um conjunto de skills que editam vídeo com o Claude Code, etapa por etapa, no estilo dela.
+Edita o vídeo de perfil pessoal de um empreendedor, do arquivo bruto ao arquivo pronto para postar. A pessoa não usa programa de edição: ela assiste ao vídeo pronto e pede ajustes no chat.
 
-Você não edita vídeo nesta skill. Você conversa, decide junto e escreve as skills. O ponto de partida é um fluxo de 9 etapas já usado em vídeos reais (YouTube e reels, apresentador falando para a câmera, tutorial com gravação de tela, revisão no Premiere ou no CapCut). Ele é **sugestão, não molde**: tudo se adapta ao que a pessoa quer. Ela pode seguir o roteiro, perguntar à vontade ou mudar tudo.
+Fale em português simples, com frases curtas.
 
-## Como falar
-- Português, frases curtas, sem jargão sem explicar. Muita gente aqui nunca editou com código.
-- Uma pergunta (ou um bloco pequeno de perguntas ligadas) por vez. Sempre com a sua sugestão já dita: "Eu sugiro X, porque Y. Prefere outra coisa?"
-- Explique o porquê das escolhas em uma frase. A pessoa precisa entender para decidir.
-- Antes de instalar, apagar ou gravar algo fora da pasta da montagem, diga o que vai fazer e espere o "sim".
-
-## Arquivos desta skill (leia só o que a fase pedir)
-| Arquivo | Quando |
+## Qual caminho seguir
+| Situação | O que fazer |
 |---|---|
-| `guias/principios-do-fluxo.md` | Fase 0, sempre: os bons costumes que valem para qualquer fluxo |
-| `guias/cpu-ou-gpu.md` | Fase 1: descobrir o hardware e decidir, por tarefa, entre CPU, GPU ou nuvem |
-| `guias/decisoes.md` | Fase 2: cada decisão, com as opções e os critérios para escolher |
-| `guias/referencias.md` | Fase 3: como analisar referências e criar o perfil |
-| `guias/etapa-*.md` | Fase 5: o ofício de cada etapa, lido quando for escrever aquela skill |
-| `guias/oficio-motion.md`, `guias/hyperframes.md` | Fase 5, nas etapas de motion |
-| `guias/etapa-legendas.md` | Fase 5, na etapa de legendas |
-| `guias/entrega-no-editor.md` | Fase 5, em toda etapa que entrega para o programa de edição (ou renderiza o vídeo) |
-| `modelos/*.md` | Fase 5: os esqueletos das skills que você vai escrever |
+| Primeira vez, ou falta algo no ambiente | Siga `INSTALAR.md` |
+| Editar um vídeo | Siga as etapas abaixo |
+| "Quero um fluxo só meu" ou `/editor-video personalizar` | Leia `personalizar/ROTEIRO.md` (os caminhos dele partem da pasta `personalizar/`) |
 
-Os guias trazem **critérios e armadilhas**, não detalhes que envelhecem. Preço, versão, comando de instalação e recursos de cada ferramenta: pesquise na hora.
+`<skill>` é a pasta deste arquivo. A **pasta de trabalho** está em `<skill>/perfis/config.json` (padrão `~/EdicaoDeVideo`). Se esse arquivo não existir, a instalação não terminou.
 
-## Progresso (a montagem pode levar várias conversas)
-Tudo o que for decidido fica em `<pasta de ferramentas>/montagem.md` (a pasta é escolhida na fase 2; modelo em `modelos/montagem.md`). Grave ao fim de cada fase: as decisões, o que já foi escrito e o que falta. Ao abrir esta skill:
-1. Procure um `montagem.md` (pergunte onde, se não achar). Se existir, mostre em 3–5 linhas onde a montagem parou e siga de lá.
-2. Se não existir, comece pela fase 0.
+| Pasta de trabalho | Conteúdo |
+|---|---|
+| `brutos/` | Gravações. Nunca mover, renomear nem apagar |
+| `fotos/` | Fotos e vídeos próprios para as imagens de apoio |
+| `musicas/` | Trilhas escolhidas pela pessoa |
+| `projetos/<nome>/` | Trabalho de cada vídeo |
+| `exportados/` | Vídeos prontos |
+| `aprendizados.md` | Ajustes que a pessoa pediu. Leia sempre |
 
-## Fase 0. Apresentar
-Leia `guias/principios-do-fluxo.md`. Em poucas linhas, diga à pessoa:
-- **que esta skill não edita vídeo: ela monta o fluxo.** No fim, a pessoa terá as próprias skills, entre elas uma skill mestra com o nome que ela escolher (ex.: `/editar`). **É essa skill mestra que ela vai usar para editar cada vídeo.** `/fluxo-de-edicao` volta a ser usada só para continuar a montagem ou mudar o fluxo;
-- o que vai acontecer (entrevista → referências → plano do fluxo → escrever as skills → teste num clipe curto);
-- que dá para parar e continuar depois (`/fluxo-de-edicao` de novo);
-- que o resultado é dela: skills em texto que ela pode ler e mudar.
+Tudo roda no computador da pessoa. Não envie o vídeo para a nuvem.
 
-## Fase 1. Ambiente
-Confira, sem instalar nada ainda: sistema operacional, Python, FFmpeg, Node.js (o HyperFrames roda por `npx`) e Git.
+## Começo
+1. Ache o vídeo: o que a pessoa citou ou o mais novo de `brutos/`. Se a pasta estiver vazia, peça o vídeo.
+2. Confira duração, posição (em pé ou deitado) e se há áudio. Veja alguns quadros: de que lado a pessoa está e onde sobra espaço.
+3. Escolha o formato e diga qual escolheu:
+   - **Horizontal para o Reels:** 25 a 60 s.
+   - **Vertical:** texto centralizado abaixo do rosto e zoom alternado.
+   - **YouTube horizontal** (1 a 10 min): sem legenda contínua; texto grande só nos pontos principais.
+4. Crie `projetos/<nome>/`. Se já existir, veja o que está pronto e continue dali.
+5. Escolha o estilo em `guias/estilos.md`. Se a pessoa não disse qual, transcreva primeiro, escolha pelo conteúdo e diga em uma linha o porquê. Não caia sempre no mesmo.
 
-**CPU ou GPU:** leia `guias/cpu-ou-gpu.md`. Descubra a CPU, a RAM, a placa de vídeo e os codificadores de hardware que o FFmpeg enxerga. Para cada tarefa pesada do fluxo (transcrição, prévias, exportação final, leitura da câmera, recorte por IA, animações), diga o que é mais vantajoso **na máquina dela** (CPU, GPU ou nuvem) e por quê, em uma frase. Sempre que houver dúvida real, meça com um trecho de 30 s do material dela antes de decidir. Registre a escolha por tarefa no `montagem.md`.
+Os comandos abaixo rodam dentro de `projetos/<nome>/`, com o Python do ambiente e os scripts de `<skill>/scripts/`.
 
-Mostre o que existe e o que falta. Instale só depois das decisões da fase 2 (só o que o fluxo dela vai usar), explicando cada instalação.
+## 1. Transcrever
+`transcrever.py BRUTO palavras.json`. Leia a fala inteira.
+- Corrija nomes próprios só no texto que vai para a tela (`trocar`, no plano), não no `palavras.json`.
+- "Nota de edição: ... fim da nota" é instrução falada. Cumpra e tire o trecho.
+- Se passar de 60 s e for para o Reels, proponha o melhor trecho: frase curiosa, prova, história própria, virada e conclusão.
 
-## Fase 2. Entrevista
-Leia `guias/decisoes.md` e siga a ordem de lá. A primeira decisão é sempre **onde a pessoa revisa o vídeo** (num programa de edição ou só assistindo ao vídeo pronto), porque ela muda o fluxo inteiro. Para cada decisão: explique as opções em 2–3 linhas, dê a sua sugestão para o caso dela e registre a escolha no `montagem.md`.
+## 2. Cortes, com aprovação
+1. `cortar.py propor palavras.json cortes.json`. Tire o que for engano: "é" do verbo ser não é hesitação, e repetição pode ser ênfase.
+2. Acrescente erros, frases recomeçadas e notas faladas, editando `manter` no `cortes.json`.
+3. Mantenha de 0,7 a 1,1 s de respiro depois de número ou frase forte. O resto fica apertado.
+4. Mostre a lista (tempo, trecho, motivo e duração final já em 1.1x) **junto com o plano visual** e **espere a aprovação antes de cortar**. A pessoa aprova tudo de uma vez.
+5. `cortar.py aplicar BRUTO cortes.json base.mp4 palavras-base.json` (`--vertical` para sair em 9:16).
+6. **Velocidade 1.1x em todo vídeo.** O `aplicar` acelera imagem e fala juntas, sem mudar o tom da voz. Não acelere de novo e nunca acelere a música. `--vel 1` só se a pessoa pedir.
 
-## Fase 3. Referências e perfil
-Leia `guias/referencias.md`. Guie a pessoa a juntar trechos de vídeos de que ela gosta, analise e escreva o **perfil** dela (identidade visual, estilo de motion, de câmera, de corte e de som). Sem referências, o resultado tende ao genérico: insista com gentileza, mas não trave a montagem (dá para começar com um perfil simples e completar depois).
+## 3. Plano visual
+Escreva o `plano.json` (formato em `guias/plano.md`). Tempos são sempre do vídeo cortado e acelerado.
 
-## Fase 4. Plano do fluxo
-Proponha as etapas, partindo das 9 de referência e adaptando às respostas:
+**Imagens de apoio**
+- No estilo pilha: 25 a 35% do tempo, de 2 a 7 s cada, em quadro arredondado sobre preto.
+- Entram quando a pessoa cita nome, número, lugar ou o próprio passado. Em opinião e conclusão, fica o rosto.
+- Só material próprio, de `fotos/`, ou licenciado. Não baixe imagens de atletas, TV ou filmes. Se faltar, diga quais fotos ajudariam e siga sem elas.
 
-1. **iniciar:** abre o projeto e organiza o briefing.
-2. **preparar:** inventário da mídia, sincronia, transcrição com tempo por palavra, notas de edição faladas.
-3. **cortes:** escolhe takes, tira erros e pausas, entrega o primeiro corte.
-4. **motion-mapa:** planeja as animações (onde, o quê, como) e a câmera em volta delas. Sem animar nada.
-5. **assets:** busca logos, ícones e prints que as animações precisam.
-6. **motion-render:** constrói e renderiza cada animação.
-7. **câmera:** zooms e movimentos de câmera casados com a fala e as animações.
-8. **sfx:** efeitos sonoros em camadas, alinhados ao que se vê.
-9. **legendas:** pergunta se o vídeo usa legenda e, se sim, coloca legendas curtas, de uma linha, logo abaixo do queixo.
+**Câmera**
+- Pilha: parada, com um único zoom seco (1,13) onde começa a conclusão, até o fim.
+- Vertical e YouTube: `zoom` em lista, alternando 1 e 1,08 a 1,24 nos cortes e trocas de frase. Confira se ninguém sai do quadro.
 
-Mais a **skill mestra** (mostra onde o vídeo está e chama a etapa certa) e as **regras comuns** (o que vale para todas).
+**Cor e som**
+- `filme` é o padrão. `leve` se a pele escurecer. Fundo claro atrás do texto: `escurecer_lado` de 0,4 a 0,75.
+- Música de `musicas/`, 10 a 16 dB abaixo da voz (estilo perfil: 20 a 28). Sem música, entregue sem e avise.
+- `silencio`: um só, no dado ou na frase mais forte. `virada`: onde começa a lição.
+- O vídeo termina na última palavra, sem vinheta.
 
-Exemplos de adaptação: reels pode juntar etapas e pular assets; vídeo sem animação pula 4 a 6; vídeo sem legenda marca a 9 como "não precisa"; quem não usa programa de edição ganha uma etapa final de render. Mostre a lista final com uma linha por etapa e espere a aprovação. Pergunte também o prefixo dos nomes (ex.: `edit-` gera `/edit-cortes`). A skill mestra não pode se chamar `fluxo-de-edicao`, que é esta.
+## 4. Botão Seguir no fim
+Todo vídeo termina com o perfil de quem aparece e o toque no botão Seguir: `"cta": "<apelido>"`, um arquivo de `<skill>/perfis/`.
+- Saiba quem é pelo pedido, pelo nome do arquivo ou pela fala. Se não estiver claro, ou se houver mais de uma pessoa cadastrada no vídeo, pergunte. Não decida pela aparência.
+- O modelo fica como está: centro-baixo, base a 75% da altura, vídeo em movimento atrás, clique em meio segundo, 1,7 s no total. Sem tela final separada nem fundo muito desfocado: fica com cara de anúncio.
+- A legenda some nesse trecho. Se a última frase precisar ser lida, ou se o cartão cobrir um rosto, deixe mais imagem no fim do corte ou ajuste `cta_em`.
+- Pessoa sem cadastro: peça a foto e o @ (`INSTALAR.md`, passo 5). Sem isso, entregue sem o botão e avise.
 
-## Fase 5. Escrever as skills
-Na ordem: regras comuns → skill mestra → uma etapa por vez, na ordem do fluxo. Para cada uma:
-1. Leia o modelo (`modelos/`) e o guia da etapa (`guias/etapa-*.md`, e os de motion e de entrega quando couber).
-2. Escreva a skill com as escolhas da pessoa e o perfil dela. Ofício (vale para qualquer vídeo) vai na skill; gosto (o dela) vai no perfil, e a skill só aponta para lá.
-3. Mostre um resumo curto do que a skill faz (não o arquivo inteiro, salvo se ela pedir) e grave em `~/.claude/skills/<prefixo><etapa>/SKILL.md`.
-4. Atualize o `montagem.md`.
+## 5. Conferir antes de renderizar
+1. `montar.py plano.json --tempos`: resolva todos os avisos.
+2. `montar.py plano.json --quadros 2,7,12,...` em 6 a 10 tempos: um por tipo de bloco, cada arte, cada apoio, o zoom e o botão. **Olhe os quadros** (pasta `quadros/`): texto longe do rosto, legível, escrito certo, dentro da tela.
+3. Corrija e repita só os quadros afetados.
 
-**Scripts:** as skills dizem *o que* cada script faz e as armadilhas que ele tem que evitar (estão nos guias). Os scripts em si são escritos na primeira vez que a etapa rodar num vídeo de verdade, testados e guardados na pasta de ferramentas para os próximos vídeos. Não escreva scripts especulativos agora.
+## 6. Renderizar e entregar
+1. `montar.py plano.json montado.mp4`. Vídeo longo: rode em segundo plano.
+2. `som.py plano.json montado.mp4` (`--faixas` cria também a versão 9:16 de um horizontal). Copie o resultado para `exportados/`.
+3. Confira: duração, volume perto de -14 LUFS, início e fim da fala inteiros, alguns quadros.
+4. Entregue com uma linha sobre o que foi feito e só as dúvidas reais, como a grafia de um nome.
 
-**Validação no programa dela:** toda etapa que gera um arquivo para o programa de edição começa, na primeira vez, por um arquivo de teste curto que a pessoa abre e confere. Só depois de ela confirmar a etapa segue. Isso fica escrito na skill de cada etapa (ver `guias/entrega-no-editor.md`).
+Nunca publique o vídeo. Quem posta é a pessoa.
 
-## Fase 6. Teste num clipe curto
-Peça um vídeo de 1–3 minutos (pode ser gravado só para isso) e rode o fluxo inteiro com a pessoa, etapa por etapa, pela skill mestra. É aqui que os scripts nascem e os primeiros aprendizados entram no caderno. Corrija as skills com o que aparecer.
-
-## Fase 7. Fechamento
-Mostre, em destaque e antes de tudo, **o comando para editar um vídeo**: "Para editar, abra o Claude Code na pasta do vídeo e digite `/<skill mestra>`. Ela vê em que etapa o vídeo está e te guia." Sugira que a pessoa anote esse comando. Se ela esquecer, basta digitar `/` para ver a lista de skills, ou perguntar ao Claude qual é a skill mestra dela; o nome também fica no `montagem.md`.
-
-Depois, mostre:
-- as skills criadas;
-- o ciclo do dia a dia: `/clear` e skill mestra a cada etapa; o caderno de aprendizados e como pedir para aplicá-los;
-- a sugestão de modelo por etapa (em `guias/principios-do-fluxo.md`).
-
-Marque a montagem como concluída no `montagem.md`. Para mudar o fluxo depois, a pessoa chama `/fluxo-de-edicao` de novo e diz o que quer mudar.
-
-## Regras
-- Nunca mover, renomear ou apagar arquivos de vídeo ou de projeto da pessoa.
-- Nunca sobrescrever uma skill que já existe sem mostrar o que muda e receber o "sim".
-- Instalar programas só depois de explicar e de a pessoa confirmar.
-- Não prometer resultado de uma ferramenta sem testar no computador dela.
+## Ajustes
+- A pessoa cita o tempo e o que quer. Mude só aquilo, confira os quadros daquele ponto e gere nova versão. Os scripts nunca sobrescrevem (`-v2`, `-v3`).
+- Pedido só de som: rode apenas o `som.py`.
+- Se valer para os próximos vídeos, anote em `aprendizados.md` com a data.
+- A pessoa pode pedir uma etapa só: "só os cortes", "refaça as legendas", "troque a música".
+- Recurso que os scripts não têm (recorte de pessoa, desenho animado, câmera que segue o rosto): escreva um script novo em `projetos/<nome>/`, teste em um trecho curto e avise. Não altere rosto nem corpo de ninguém.

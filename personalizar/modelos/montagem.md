@@ -1,6 +1,6 @@
 # Modelo: montagem.md
 
-O caderno da montagem do fluxo. Fica na pasta de ferramentas da pessoa e é atualizado ao fim de cada fase. É por ele que a skill `/fluxo-de-edicao` retoma de onde parou, em qualquer conversa.
+O caderno da montagem do fluxo. Fica na pasta de ferramentas da pessoa e é atualizado ao fim de cada fase. É por ele que a skill `/editor-video personalizar` retoma de onde parou, em qualquer conversa.
 
 ---
 
