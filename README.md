@@ -33,6 +33,3 @@ Os vídeos são processados no seu computador; o Claude lê a transcrição e os
 
 ## Quer um fluxo só seu?
 `/editor-video personalizar` monta, por entrevista, skills próprias (Premiere, CapCut, legendas, animações e mais).
-
-## Licença e créditos
-MIT. O modo "personalizar" parte da [fluxo-de-edicao](https://github.com/LeiteZ/fluxo-de-edicao), de Lucas Leite, com modificações de [LuizFLB](https://github.com/luizflb/fluxo-de-edicao). Editor, estilos e scripts: Grupo Mota.
