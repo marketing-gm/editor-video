@@ -7,10 +7,19 @@ Você está instalando o **Editor de vídeo do Grupo Mota** no computador de um 
 - Nunca apague nem sobrescreva arquivos da pessoa, nem uma skill que já exista com este nome sem mostrar o que muda.
 - Não rode comandos com `sudo` sem explicar antes.
 - A instalação só termina quando o teste do passo 6 passar. Se algo falhar, diga o quê, com o erro. Não diga que deu certo.
-- Este instalador é para o **Claude Code** (no computador ou no app de desktop, aba Code). No chat comum do claude.ai os scripts não alcançam os vídeos da pessoa: avise e pare.
+- Funciona no chat do Claude, no Cowork e no Claude Code. O que importa é você conseguir **rodar comandos e acessar uma pasta no computador da pessoa**. Se ainda não tiver esse acesso, peça. Não desista só porque a conversa começou no chat.
+- Se não houver como acessar o computador, rode no seu próprio ambiente com os vídeos anexados à conversa. Avise antes que há limite de tamanho de arquivo e que a instalação pode não ficar guardada para a próxima vez.
 
 ## 1. Baixar a skill
-Destino: `~/.claude/skills/editor-video` (no Windows, `%USERPROFILE%\.claude\skills\editor-video`).
+**Fora do Claude Code** (chat ou Cowork): baixe o repositório em `<pasta de trabalho>/_ferramentas/editor-video` (a pasta de trabalho é a do passo 4; pergunte antes). Essa pasta é o `<skill>` deste guia: nos passos abaixo, use esse caminho no lugar de `~/.claude/skills/editor-video`. Depois gere o pacote, de dentro dela:
+
+```bash
+git archive --prefix=editor-video/ -o ../editor-video.zip HEAD
+```
+
+Peça para a pessoa enviar o `editor-video.zip` em **Personalizar > Skills > + > Enviar skill**, para o `/editor-video` ficar disponível nas próximas conversas (a execução de código precisa estar ligada).
+
+**No Claude Code**, o destino é `~/.claude/skills/editor-video` (no Windows, `%USERPROFILE%\.claude\skills\editor-video`).
 
 ```bash
 git clone https://github.com/marketing-gm/editor-video ~/.claude/skills/editor-video
@@ -91,9 +100,9 @@ Confira com a pessoa:
 ## 7. Terminar
 Diga, em destaque:
 
-> Para editar, coloque o vídeo em `brutos/` e escreva no Claude Code: **/editor-video**
+> Para editar, coloque o vídeo em `brutos/` e escreva para o Claude: **/editor-video**
 
-Se o comando não aparecer na lista ao digitar `/`, peça para fechar e abrir o Claude Code.
+Se o comando não aparecer na lista ao digitar `/`, peça para fechar e abrir o Claude.
 
 ## Problemas comuns
 | Sintoma | O que fazer |

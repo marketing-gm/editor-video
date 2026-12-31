@@ -16,7 +16,7 @@ Fale em português simples, com frases curtas.
 | Editar um vídeo | Siga as etapas abaixo |
 | "Quero um fluxo só meu" ou `/editor-video personalizar` | Leia `personalizar/ROTEIRO.md` (os caminhos dele partem da pasta `personalizar/`) |
 
-`<skill>` é a pasta deste arquivo. A **pasta de trabalho** está em `<skill>/perfis/config.json` (padrão `~/EdicaoDeVideo`). Se esse arquivo não existir, a instalação não terminou.
+`<skill>` é a pasta deste arquivo. Se a skill foi carregada da conta da pessoa (chat ou Cowork), `<skill>` é a cópia no computador dela, em `<pasta de trabalho>/_ferramentas/editor-video`: use os scripts, perfis e fontes de lá. Se não tiver acesso à pasta, peça. A **pasta de trabalho** está em `<skill>/perfis/config.json` (padrão `~/EdicaoDeVideo`). Se esse arquivo não existir, a instalação não terminou.
 
 | Pasta de trabalho | Conteúdo |
 |---|---|

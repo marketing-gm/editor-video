@@ -1,9 +1,9 @@
 # Editor de vídeo · Grupo Mota
 
-Uma skill para o **Claude Code** que edita os vídeos do seu perfil pessoal: você grava, ela entrega pronto para postar. Sem programa de edição: você assiste e pede ajustes no chat.
+Uma skill para o **Claude** que edita os vídeos do seu perfil pessoal: você grava, ela entrega pronto para postar. Sem programa de edição: você assiste e pede ajustes no chat.
 
 ## Instalar
-Abra o Claude Code no seu computador e cole:
+Abra o Claude no seu computador e cole:
 
 ```
 Instale o editor de vídeo do Grupo Mota: baixe https://github.com/marketing-gm/editor-video e siga o arquivo INSTALAR.md.
@@ -11,7 +11,7 @@ Instale o editor de vídeo do Grupo Mota: baixe https://github.com/marketing-gm/
 
 O Claude confere o computador, pede autorização para instalar o que faltar e faz um teste com um vídeo seu.
 
-**Precisa de:** um plano do Claude que inclua o Claude Code e um computador (Mac, Windows ou Linux).
+**Precisa de:** Claude no plano Pro ou superior e um computador (Mac, Windows ou Linux).
 
 ## Usar
 Coloque o vídeo em `brutos/` e escreva:
