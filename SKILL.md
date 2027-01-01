@@ -42,7 +42,7 @@ Tudo roda no computador da pessoa. Não envie o vídeo para a nuvem.
 6. **Pergunte antes de editar**, tudo na mesma mensagem, só o que o pedido ainda não respondeu:
    - "Este vídeo é para conteúdo orgânico ou para tráfego pago?"
    - Se for tráfego pago: "O que a pessoa deve fazer depois de ver o anúncio (chamar no WhatsApp, se inscrever, agendar, comprar) e qual botão o anúncio vai ter?"
-   - "Como você quer o fundo atrás da pessoa: normal, desfoque leve ou fundo todo desfocado?"
+   - "Como você quer o fundo atrás da pessoa: normal, desfoque leve, médio ou forte?"
 
    Espere a resposta. Nunca desfoque sem a pessoa pedir e nunca suponha que é orgânico. Enquanto espera, pode transcrever e montar a lista de cortes.
 
@@ -57,28 +57,37 @@ Os comandos abaixo rodam dentro de `projetos/<nome>/`, com o Python do ambiente 
 ## 2. Cortes, com aprovação
 1. `cortar.py propor palavras.json cortes.json`. Tire o que for engano: "é" do verbo ser não é hesitação, e repetição pode ser ênfase.
 2. Acrescente erros, frases recomeçadas e notas faladas, editando `manter` no `cortes.json`.
-3. Mantenha de 0,7 a 1,1 s de respiro depois de número ou frase forte. O resto fica apertado.
+3. Mantenha de 0,7 a 1,1 s de respiro depois de número ou frase forte. O resto fica apertado. Ao propor versão curta, não tire os exemplos concretos da fala: são eles que provam a ideia.
 4. Mostre a lista (tempo, trecho, motivo e duração final já em 1.1x) **junto com o plano visual** e **espere a aprovação antes de cortar**. A pessoa aprova tudo de uma vez.
 5. `cortar.py aplicar BRUTO cortes.json base.mp4 palavras-base.json` (`--vertical` para sair em 9:16).
 6. **Velocidade 1.1x em todo vídeo.** O `aplicar` acelera imagem e fala juntas, sem mudar o tom da voz. Não acelere de novo e nunca acelere a música. `--vel 1` só se a pessoa pedir.
-7. **Fundo**, conforme a resposta. Normal: não faça nada. Leve ou todo desfocado:
-   - `fundo.py base.mp4 base-fundo.mp4 --nivel leve --quadros 2,8,15` (ou `--nivel forte`). Olhe os quadros: cabelo, mãos e o que a pessoa segura precisam ficar nítidos.
+7. **Fundo**, conforme a resposta. Normal: não faça nada. Se a pessoa disser só "desfocado", use `medio`: o forte costuma parecer falso. Nos outros:
+   - `fundo.py base.mp4 base-fundo.mp4 --nivel leve --quadros 2,8,15` (ou `medio`, `forte`). Olhe os quadros: cabelo, mãos e o que a pessoa segura precisam ficar nítidos.
+   - Cadeira aparecendo atrás da pessoa: o desfoque falha no contorno dela. Se ela for escura e o fundo claro, acrescente `--cadeira` e confira as bordas em vários quadros. Em outra combinação, teste o nível leve e avise se ainda falhar.
    - Rode sem `--quadros` e use `"video": "base-fundo.mp4"` no plano. É lento, perto de 10 s por segundo de vídeo: em vídeo longo, use `--parte 1/4` a `4/4` e depois `--juntar 4`.
 
 ## 3. Plano visual
 Escreva o `plano.json` (formato em `guias/plano.md`). Tempos são sempre do vídeo cortado e acelerado.
 
+**Gancho**
+- No estilo pilha, o vídeo em pé abre em preto e branco e a cor volta aos poucos no fim da frase de abertura: `"gancho_pb": {"fala": "últimas palavras do gancho", "cor_em": 2.8}`. Nos outros estilos, use quando o vídeo abre no rosto e a abertura não tem efeito próprio.
+- Use os tempos do fim da fala do gancho: a cor começa a voltar cerca de 1,2 s antes de ele terminar. Não repita o efeito no meio do vídeo. Se a primeira frase não prende, proponha outra para abrir.
+
 **Imagens de apoio**
-- No estilo pilha: 25 a 35% do tempo, de 2 a 7 s cada, em quadro arredondado sobre preto.
-- Entram quando a pessoa cita nome, número, lugar ou o próprio passado. Em opinião e conclusão, fica o rosto.
-- Só material próprio, de `fotos/`, ou licenciado. Não baixe imagens de atletas, TV ou filmes. Se faltar, diga quais fotos ajudariam e siga sem elas.
+- No estilo pilha: 20 a 35% do tempo, de 2 a 7 s cada, em quadro arredondado sobre preto.
+- Entram quando a pessoa cita nome, número, lugar, o próprio passado ou uma imagem concreta ("montanha", "andar para frente"). Em opinião e conclusão, fica o rosto.
+- Só material próprio, de `fotos/`, ou licenciado. Não baixe imagens de atletas, TV ou filmes.
+- Faltou material próprio: use vídeo de banco gratuito, com licença para uso comercial (Pexels, Pixabay). Ache o número na busca da web e rode `broll.py baixar`, `ver` e `tratar`, que deixa o vídeo na mesma cor do principal. Guarde o endereço de cada um e informe na entrega.
+- Escolha a imagem pelo sentido da frase: "andar para frente" pede estrada, "desandar" pede dominó caindo, "topo" pede montanha. Nada de aperto de mão ou gráfico genérico. De 4 a 6 por minuto, de 1,3 a 3,5 s, só enquanto a frase dura.
+- Pessoa reconhecível de banco de imagens só em fala positiva, nunca em fala sobre erro, doença ou fracasso.
+- Confira a cor de cada um ao lado de um quadro do vídeo: céu branco que ficou rosa ou verde precisa de `--temp` mais perto de 6500 e `--sat` menor. Texto sobre parte clara: `--pe 0.4`.
 
 **Câmera**
 - Pilha: parada, com um único zoom seco (1,13) onde começa a conclusão, até o fim.
 - Vertical e YouTube: `zoom` em lista, alternando 1 e 1,08 a 1,24 nos cortes e trocas de frase. Confira se ninguém sai do quadro.
 
 **Cor e som**
-- `filme` é o padrão. `leve` se a pele escurecer. Fundo claro atrás do texto: `escurecer_lado` de 0,4 a 0,75.
+- `neutro` é o padrão: contraste de cinema, pretos sem cor e pele quente. `filme` esfria as sombras e pode parecer esverdeado; use só se a pessoa pedir. Nunca duas cores diferentes no mesmo vídeo. Fundo claro atrás do texto: `escurecer_lado` de 0,4 a 0,75.
 - Música de `musicas/`, 10 a 16 dB abaixo da voz (estilo perfil: 20 a 28). Sem música, entregue sem e avise.
 - `silencio`: um só, no dado ou na frase mais forte. `virada`: onde começa a lição.
 - O vídeo termina na última palavra, sem vinheta.

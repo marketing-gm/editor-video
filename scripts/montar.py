@@ -12,9 +12,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
 import cta
+import neutro
 from comum import RAIZ, ler, livre, sondar
 
 BRANCO = (255, 255, 255, 255)
+VIDEOS = (".mp4", ".mov", ".m4v", ".webm")
 FONTES = {  # arquivo, peso
     "b": ("Montserrat.ttf", 800), "i": ("Montserrat-Italic.ttf", 500),
     "li": ("Montserrat-Italic.ttf", 300), "bi": ("Montserrat-Italic.ttf", 800),
@@ -102,6 +104,40 @@ class Montagem:
             self.imagens[nome] = ImageOps.exif_transpose(Image.open(self.pasta / nome)).convert("RGBA")
         return self.imagens[nome]
 
+    def imagem_apoio(self, a, t):
+        """Foto, ou o quadro certo de um vídeo de apoio."""
+        if not a["arquivo"].lower().endswith(VIDEOS):
+            return self.abrir(a["arquivo"])
+        import cv2
+        v = a.setdefault("_video", {"cap": None, "n": -1, "im": None})
+        if v["cap"] is None:
+            v["cap"] = cv2.VideoCapture(str(self.pasta / a["arquivo"]))
+            v["fps"] = v["cap"].get(cv2.CAP_PROP_FPS) or 30
+        alvo = int((t - a["ini"] + a.get("inicio", 0)) * v["fps"] + 0.01)
+        if v["n"] < 0 and alvo > 0:
+            v["cap"].set(cv2.CAP_PROP_POS_FRAMES, alvo)
+            v["n"] = alvo - 1
+        while v["n"] < alvo:
+            ok, f = v["cap"].read()
+            v["n"] += 1
+            if not ok:  # acabou antes: segura o último quadro
+                break
+            v["im"] = Image.fromarray(f[..., ::-1].copy()).convert("RGBA")
+        if v["im"] is None:
+            raise SystemExit(f"Não consegui ler o vídeo de apoio {a['arquivo']}")
+        return v["im"]
+
+    def gancho(self, im, t):
+        """Começa em preto e branco e volta à cor entre 'ate' e 'cor_em'."""
+        if not self.pb or t >= self.pb[1]:
+            return im
+        k = min(max((t - self.pb[0]) / (self.pb[1] - self.pb[0]), 0), 1)
+        k = k * k * (3 - 2 * k)
+        x = np.asarray(im, np.float32)
+        n = x @ np.float32([0.38, 0.52, 0.10]) / 255
+        cinza = 5 + 246 * (0.62 * n + 0.38 * n * n * (3 - 2 * n))
+        return Image.fromarray(np.clip(x * k + cinza[..., None] * (1 - k), 0, 255).astype(np.uint8))
+
     def preparar(self):
         p, dur = self.p, self.info["dur"]
         self.blocos, fim_ant = [], 0.0
@@ -156,6 +192,12 @@ class Montagem:
             if t:
                 self.zooms.append({"ini": t[0], "z": x.get("z", 1.13), "suave": x.get("suave", False)})
         self.zooms.sort(key=lambda x: x["ini"])
+        self.pb, g = None, p.get("gancho_pb")
+        if g:
+            r = None if "ate" in g else achar(self.palavras, g["fala"])
+            if "ate" in g or r:
+                ate = float(g["ate"]) if "ate" in g else r[0]
+                self.pb = (ate, max(g.get("cor_em", ate + 1.2), ate + 0.1))
         self.cta = None
         if p.get("cta"):
             self.cta = cta.criar(p["cta"], self.W, self.H, str(self.pasta))
@@ -187,18 +229,18 @@ class Montagem:
         return im
 
     def cor(self, im):
-        modo = self.p.get("cor", "filme")
-        if modo == "nenhuma":
+        modo = self.p.get("cor", "neutro")
+        if modo in ("nenhuma", "neutro"):  # neutro já entrou na leitura dos quadros
             return im
         forte = modo == "filme"
         im = ImageEnhance.Contrast(im).enhance(1.08 if forte else 1.03)
         return ImageEnhance.Color(im).enhance(0.9 if forte else 0.97)
 
     def apoio(self, tela, a, t):
-        foto = self.abrir(a["arquivo"])
+        foto = self.imagem_apoio(a, t)
         if a.get("pb"):
             foto = ImageOps.grayscale(foto).convert("RGBA")
-        k = 1 + 0.04 * (t - a["ini"]) / max(0.1, a["fim"] - a["ini"])
+        k = 1 if a["arquivo"].lower().endswith(VIDEOS) else 1 + 0.04 * (t - a["ini"]) / max(0.1, a["fim"] - a["ini"])
         onde = a.get("onde", "quadro")
         if onde == "cheia":
             w, h, pos = self.W, self.H, (0, 0)
@@ -294,7 +336,7 @@ class Montagem:
             escrever(tela, (self.W / 2, y), a["chave"], f, (24, 24, 24, 255), 0, "ma")
 
     def quadro(self, bruto, t):
-        tela = self.cor(self.camera(bruto, t).convert("RGB")).convert("RGBA")
+        tela = self.camera(self.gancho(self.cor(bruto.convert("RGB")), t).convert("RGBA"), t).convert("RGBA")
         lado = self.p.get("escurecer_lado", 0)
         if lado:
             g = Image.linear_gradient("L").rotate(90 if self.p.get("lado_texto") == "direita" else -90).resize((self.W, self.H))
@@ -326,11 +368,11 @@ class Montagem:
         return tela.convert("RGB")
 
 
-def ler_quadros(video, fps, ss=None, n=None):
+def ler_quadros(video, fps, ss=None, n=None, filtro=""):
     """Quadros do vídeo, já na rotação certa, como imagens."""
     info = sondar(video)
     w, h = info["w"], info["h"]
-    cmd = ["ffmpeg", "-v", "error"] + (["-ss", str(ss)] if ss is not None else []) + ["-i", str(video), "-vf", f"fps={fps}"]
+    cmd = ["ffmpeg", "-v", "error"] + (["-ss", str(ss)] if ss is not None else []) + ["-i", str(video), "-vf", f"fps={fps}" + (f",{filtro}" if filtro else "")]
     cmd += (["-frames:v", str(n)] if n else []) + ["-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
     while True:
@@ -351,6 +393,7 @@ def main():
     a = ap.parse_args()
     m = Montagem(a.plano)
     fps = round(m.info["fps"], 3)
+    filtro = neutro.filtro(neutro.caminho()) if m.p.get("cor", "neutro") == "neutro" else ""
     if a.tempos:
         for nome, lista in (("bloco", m.blocos), ("legenda", m.legendas), ("apoio", m.apoios), ("arte", m.artes), ("título", m.titulos)):
             for x in lista:
@@ -360,7 +403,7 @@ def main():
         destino = m.pasta / "quadros"
         destino.mkdir(exist_ok=True)
         for t in map(float, a.quadros.split(",")):
-            for q in ler_quadros(m.base, fps, ss=t, n=1):
+            for q in ler_quadros(m.base, fps, ss=t, n=1, filtro=filtro):
                 arq = destino / f"q_{t:07.2f}.jpg"
                 m.quadro(q, t).save(arq, quality=88)
                 print(arq)
@@ -372,7 +415,7 @@ def main():
         enc = subprocess.Popen(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{m.W}x{m.H}", "-r", str(fps), "-i", "-",
                                 "-i", str(m.base), "-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                                 "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(saida)], stdin=subprocess.PIPE)
-        for n, q in enumerate(ler_quadros(m.base, fps)):
+        for n, q in enumerate(ler_quadros(m.base, fps, filtro=filtro)):
             enc.stdin.write(m.quadro(q, n / fps).tobytes())
         enc.stdin.close()
         if enc.wait():

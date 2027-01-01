@@ -7,7 +7,8 @@ Fica em `projetos/<nome>/`. Caminhos de arquivo partem dessa pasta.
   "video": "base.mp4",
   "palavras": "palavras-base.json",
   "saida": [1080, 1920],
-  "cor": "filme",
+  "cor": "neutro",
+  "gancho_pb": { "fala": "já aconteceu com", "cor_em": 2.8 },
   "blocos": [
     { "y": 0.62, "linhas": [
       { "t": "Hoje eu vou contar", "e": "b" },
@@ -28,7 +29,8 @@ Fica em `projetos/<nome>/`. Caminhos de arquivo partem dessa pasta.
 | Campo | Valores |
 |---|---|
 | `saida` | `[1080,1920]` ou `[1920,1080]`. Sem o campo, o tamanho do `base.mp4` |
-| `cor` | `filme`, `leve`, `nenhuma` |
+| `cor` | `neutro` (padrão: pretos sem cor, pele quente), `filme`, `leve`, `nenhuma` |
+| `gancho_pb` | começa em preto e branco. `ate` (segundos) ou `fala`: onde a cor começa a voltar; `cor_em`: segundo em que está normal (padrão: 1,2 s depois) |
 | `lado_texto` | `direita` (padrão: esquerda no horizontal) |
 | `escurecer_lado` | 0 a 1 |
 | `sombra_texto` | 0 a 1 |
@@ -39,7 +41,7 @@ Fica em `projetos/<nome>/`. Caminhos de arquivo partem dessa pasta.
 | `legenda_y` | altura, 0 a 1 |
 | `trocar` | `{"como foi transcrito": "como escrever"}`, palavra por palavra |
 | `destaque` | lista de palavras na cor do estilo |
-| `apoio.onde` | `quadro` (sobre preto), `cartao`, `topo`, `cheia`. Só imagem (JPG ou PNG) |
+| `apoio.onde` | `quadro` (sobre preto), `cartao`, `topo`, `cheia`. Imagem (JPG, PNG) ou vídeo (MP4, MOV), com `inicio` = segundo em que o vídeo começa |
 | `titulos` | `t` (`\n` quebra linha), `y`, `e`, `caixa` (cor, ex. `"#c0182b"`) |
 | `artes` | `fundo` (`papel` ou `escuro`), `texto`, `recorte` (PNG), `chave`, `chave_em` |
 | `zoom` | objeto ou lista; `z`, `suave: true` para aproximar aos poucos |
